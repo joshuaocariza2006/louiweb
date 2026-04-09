@@ -5,225 +5,316 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lousteinfelt | Home</title>
     <style>
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+        scroll-behavior: smooth;
+    }
 
-        :root {
-            scroll-padding-top: 80px;
-        }
+    :root {
+        scroll-padding-top: 80px;
+        --primary-blue: #60a5fa;
+        --accent-violet: #ddd6fe; 
+        --accent-yellow: #fefce8; 
+        --accent-cyan: #bae6fd;
+        --deep-royal: #3b82f6;
+    }
 
-        body {
-            background: #020617;
-            color: white;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
+    body {
+        background: #fdfcf3;
+        color: #1e293b;
+        overflow-x: hidden;
+        line-height: 1.6;
+        -webkit-tap-highlight-color: transparent;
+    }
 
-        
-        .bg-gradient {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-           
-            background: linear-gradient(-45deg, #0f172a, #1e3a8a, #1e40af, #020617);
-            background-size: 400% 400%;
-            animation: gradientMove 15s ease infinite;
-            z-index: -2;
-        }
+    .bg-gradient {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        background: linear-gradient(
+            135deg, 
+            #e0f2fe 0%,   
+            #fdfcf3 20%,  
+            #ddd6fe 45%,  
+            #fefce8 75%,  
+            #e0f2fe 100%   
+        );
+        background-size: 300% 300%; 
+        animation: colorfulShift 20s ease infinite;
+    }
 
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    @keyframes colorfulShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
 
-      
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.2rem 10%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(2, 6, 23, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-        }
+    .bg-gradient::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(circle, rgba(59, 130, 246, 0.04) 1.5px, transparent 1.5px);
+        background-size: 50px 50px;
+        opacity: 0.3; 
+        z-index: -1;
+    }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-           
-            background: linear-gradient(to right, #60a5fa, #38bdf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-        }
+    .peeking-avatar {
+        position: fixed;
+        bottom: -300px;
+        right: 20px;
+        width: 150px;
+        z-index: 2000;
+        pointer-events: auto;
+        cursor: pointer;
+        animation: peekCycle 60s ease-in-out infinite;
+        transition: transform 0.2s ease;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
+    .peeking-avatar:active {
+        transform: scale(0.95);
+    }
 
-        .nav-links a {
-            color: #94a3b8;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.3s;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
-            padding: 5px 0;
-        }
+    .speech-bubble {
+        position: fixed;
+        bottom: -300px;
+        right: 50px;
+        background: white;
+        color: #020617;
+        padding: 8px 18px;
+        border-radius: 18px;
+        font-weight: 800;
+        font-size: 1rem;
+        z-index: 2001;
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        animation: peekCycle 60s ease-in-out infinite;
+        margin-bottom: 160px;
+        transform: scale(0);
+        transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #3b82f6; 
-            transition: width 0.3s ease;
-        }
+    .speech-bubble.show {
+        opacity: 1;
+        transform: scale(1);
+    }
 
-        .nav-links a:hover, .nav-links a.active {
-            color: white;
-        }
+    .speech-bubble::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        right: 25px;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 10px solid white;
+    }
 
-        .nav-links a.active::after {
-            width: 100%;
-        }
+    @keyframes peekCycle {
+        0%, 45% { bottom: -300px; }
+        50%, 95% { bottom: -20px; }
+        100% { bottom: -300px; }
+    }
 
-       
-        section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 5rem 10%;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
+    .ripple {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: rgba(167, 139, 250, 0.2);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        animation: rippleEffect 0.6s linear;
+        z-index: 9999;
+    }
 
-        section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    @keyframes rippleEffect {
+        from { width: 0; height: 0; opacity: 0.5; }
+        to { width: 200px; height: 200px; opacity: 0; }
+    }
 
-        h1 {
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-        }
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.2rem 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.5); 
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.4s ease;
+    }
 
-        
-        .gradient-text {
-            background: linear-gradient(to right, #3b82f6, #0ea5e9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        background: linear-gradient(to right, #60a5fa, #ddd6fe, #0ea5e9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-decoration: none;
+    }
 
-        .hero-p {
-            font-size: 1.2rem;
-            color: #94a3b8;
-            margin-bottom: 2.5rem;
-            max-width: 700px;
-        }
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+    }
 
-       
-        .btn-group {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
+    .nav-links a {
+        color: #7c3aed; 
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s;
+        position: relative;
+    }
 
-        .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+    .nav-links a:hover, .nav-links a.active {
+        color: #2563eb; 
+    }
 
-        .btn-primary {
-            background: #2563eb;
-            color: white;
-            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
-        }
+    section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 5rem 10%;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s ease-out;
+    }
 
-        .btn-primary:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.5);
-        }
+    section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
 
-        .btn-outline {
-            border: 2px solid rgba(59, 130, 246, 0.5);
-            color: white;
-        }
+    h1 {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        line-height: 1.1;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(to right, #3b82f6, #c4b5fd, #ddd6fe, #e0f2fe, #fefce8);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine 4s linear infinite;
+    }
 
-        .btn-outline:hover {
-            background: rgba(59, 130, 246, 0.1);
-            border-color: #3b82f6;
-            transform: translateY(-5px);
-        }
+    @keyframes shine {
+        to { background-position: 200% center; }
+    }
 
-        
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 4rem;
-            width: 100%;
-        }
+    .hero-p {
+        font-size: 1.2rem;
+        color: #64748b; 
+        max-width: 700px;
+        margin-top: clamp(2rem, 5vh, 3.5rem);
+        margin-bottom: clamp(2rem, 5vh, 3.5rem);
+        line-height: 1.8;
+    }
 
-        .card {
-            background: rgba(255, 255, 255, 0.02);
-            padding: 2.5rem;
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-        }
+    .btn-group {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
 
-        .card:hover {
-            background: rgba(255, 255, 255, 0.05);
-            transform: translateY(-10px);
-            border-color: rgba(59, 130, 246, 0.4);
-        }
+    .btn {
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
 
-        .card h3 {
-            color: #60a5fa;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
+    .btn-primary {
+        background: linear-gradient(135deg, #a78bfa, #60a5fa);
+        color: white;
+        box-shadow: 0 8px 15px rgba(167, 139, 250, 0.3);
+    }
 
-        @media (max-width: 768px) {
-            nav { padding: 1rem 5%; }
-            .nav-links { display: none; }
-        }
+    .btn-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 25px rgba(167, 139, 250, 0.4);
+        background: #3b82f6;
+    }
+
+    .btn-outline {
+        border: 2px solid rgba(167, 139, 250, 0.4);
+        color: #7c3aed; 
+    }
+
+    .btn-outline:hover {
+        background: rgba(167, 139, 250, 0.05);
+        border-color: var(--primary-blue);
+        transform: translateY(-5px);
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 4rem;
+        width: 100%;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.5);
+        padding: 2.5rem;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        transition: all 0.4s ease;
+        backdrop-filter: blur(5px);
+    }
+
+    .card:hover {
+        transform: translateY(-12px) scale(1.02);
+        background: rgba(255, 255, 255, 0.8);
+        border-color: var(--accent-violet); 
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h3 {
+        color: #7c3aed; 
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+
+    .card p {
+        color: #64748b;
+    }
+
+    @media (max-width: 768px) {
+        nav { padding: 1rem 5%; }
+        .nav-links { display: none; }
+    }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <div class="bg-gradient"></div>
+
+    <div id="chatBubble" class="speech-bubble">Hi! 👋</div>
+    <img src="stc1-removebg-preview.png" id="peekAvatar" class="peeking-avatar" alt="Peeking Avatar">
 
     <nav id="navbar">
         <a href="#home" class="logo">Lousteinfelt</a>
@@ -236,7 +327,7 @@
 
     <section id="home">
         <div class="hero-content">
-            <h1>Join the <span class="gradient-text">Lousteinfelt today!</span></h1>
+            <h1>Join the Lousteinfelt today!</h1>
             <p class="hero-p">
                 This server is all about friendship, gaming, creativity, and making 
                 memories together—like one big virtual family.
@@ -249,9 +340,10 @@
     </section>
 
     <section id="about">
-        <h2 style="font-size: 3rem;">What is <span class="gradient-text">Lousteinfelt</span></h2>
-        <p style="color: #94a3b8; max-width: 650px; margin-top: 1rem; font-size: 1.1rem;">
-            A server built for communication, chill gaming to all people.
+        <h2 style="color: #ffffff; font-size: 3rem; text-shadow: 0px 0px 15px rgba(0, 0, 0, 0.8), 0px 2px 4px rgba(0, 0, 0, 1);">What is Lousteinfelt?</h2>
+        
+        <p style="color: #ffffff; max-width: 650px; margin-top: 1.5rem; font-size: 1.2rem; font-weight: 600; text-shadow: 0px 0px 15px rgba(0, 0, 0, 0.8), 0px 2px 4px rgba(0, 0, 0, 1);">
+            A server built for communication and chill gaming for everyone.
         </p>
         
         <div class="about-grid">
@@ -261,51 +353,83 @@
             </div>
             <div class="card">
                 <h3>🎨 Creative</h3>
-                <p>A server to showcase your hidden talents and creativity.</p>
+                <p>A server to showcase your hidden talents and artistic creativity.</p>
             </div>
             <div class="card">
                 <h3>💙 Community</h3>
-                <p>Zero-tolerance for toxicity. We focus on building a genuine and safe haven for all members.</p>
+                <p>Zero-tolerance for toxicity. We focus on building a genuine safe haven for all members.</p>
             </div>
         </div>
     </section>
 
-    <footer style="padding: 4rem 2rem 2rem; text-align: center; color: #475569; font-size: 0.9rem;">
+    <footer style="padding: 4rem 2rem 2rem; text-align: center; color: #94a3b8; font-size: 0.9rem;">
         <p>&copy; 2026 Lousteinfelt. Built for the community.</p>
     </footer>
 
     <script>
-        const observerOptions = { threshold: 0.2 };
+        window.addEventListener('mousedown', (e) => {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = `${e.clientX}px`;
+            ripple.style.top = `${e.clientY}px`;
+            document.body.appendChild(ripple);
+            setTimeout(() => { ripple.remove(); }, 600);
+        });
 
+        const observerOptions = { threshold: 0.15 };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    
                     const id = entry.target.getAttribute('id');
                     document.querySelectorAll('.nav-item').forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === `#${id}`) {
-                            link.classList.add('active');
-                        }
+                        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
                     });
                 }
             });
         }, observerOptions);
 
-        document.querySelectorAll('section').forEach(section => {
-            observer.observe(section);
-        });
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
 
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 50) {
                 nav.style.padding = '0.8rem 10%';
-                nav.style.background = 'rgba(2, 6, 23, 0.95)';
+                nav.style.background = 'rgba(255, 255, 255, 0.8)';
+                nav.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
             } else {
                 nav.style.padding = '1.2rem 10%';
-                nav.style.background = 'rgba(2, 6, 23, 0.85)';
+                nav.style.background = 'rgba(255, 255, 255, 0.5)';
+                nav.style.boxShadow = 'none';
             }
+        });
+
+        const avatar = document.getElementById('peekAvatar');
+        const bubble = document.getElementById('chatBubble');
+
+        const messages = [
+            "Hi! 👋",
+            "Welcome to Lousteinfelt!",
+            "My name is Bluebelltress, feel free to explore my simple website",
+            "Dont forget to check and join our discord server!",
+        ];
+
+        let messageIndex = 0;
+        let isAnimating = false;
+
+        avatar.addEventListener('click', () => {
+            if (isAnimating) return;
+
+            bubble.innerText = messages[messageIndex];
+            bubble.classList.add('show');
+            isAnimating = true;
+
+            messageIndex = (messageIndex + 1) % messages.length;
+            
+            setTimeout(() => {
+                bubble.classList.remove('show');
+                setTimeout(() => { isAnimating = false; }, 300);
+            }, 2500);
         });
     </script>
 </body>
