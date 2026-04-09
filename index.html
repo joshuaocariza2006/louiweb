@@ -30,6 +30,7 @@
         -webkit-tap-highlight-color: transparent;
     }
 
+    /* Animated Background */
     .bg-gradient {
         position: fixed;
         top: 0;
@@ -55,36 +56,16 @@
         100% { background-position: 0% 50%; }
     }
 
-    .bg-gradient::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-image: 
-            radial-gradient(circle, rgba(59, 130, 246, 0.04) 1.5px, transparent 1.5px);
-        background-size: 50px 50px;
-        opacity: 0.3; 
-        z-index: -1;
-    }
-
     .peeking-avatar {
         position: fixed;
         bottom: -300px;
         right: 20px;
         width: 150px;
         z-index: 2000;
-        pointer-events: auto;
         cursor: pointer;
         animation: peekCycle 60s ease-in-out infinite;
         transition: transform 0.2s ease;
     }
-
-    .peeking-avatar:active {
-        transform: scale(0.95);
-    }
-
     .speech-bubble {
         position: fixed;
         bottom: -300px;
@@ -97,96 +78,82 @@
         font-size: 1rem;
         z-index: 2001;
         opacity: 0;
-        pointer-events: none;
         box-shadow: 0 10px 25px rgba(0,0,0,0.1);
         animation: peekCycle 60s ease-in-out infinite;
         margin-bottom: 160px;
         transform: scale(0);
         transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-
-    .speech-bubble.show {
-        opacity: 1;
-        transform: scale(1);
-    }
-
+    .speech-bubble.show { opacity: 1; transform: scale(1); }
     .speech-bubble::after {
-        content: '';
-        position: absolute;
-        bottom: -8px;
-        right: 25px;
-        border-left: 8px solid transparent;
-        border-right: 8px solid transparent;
-        border-top: 10px solid white;
+        content: ''; position: absolute; bottom: -8px; right: 25px;
+        border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 10px solid white;
     }
-
     @keyframes peekCycle {
-        0%, 45% { bottom: -300px; }
-        50%, 95% { bottom: -20px; }
-        100% { bottom: -300px; }
+        0%, 45% { bottom: -300px; } 50%, 95% { bottom: -20px; } 100% { bottom: -300px; }
     }
-
     .ripple {
-        position: fixed;
-        width: 10px;
-        height: 10px;
-        background: rgba(167, 139, 250, 0.2);
-        border-radius: 50%;
-        transform: translate(-50%, -50%);
-        pointer-events: none;
-        animation: rippleEffect 0.6s linear;
-        z-index: 9999;
+        position: fixed; width: 10px; height: 10px; background: rgba(167, 139, 250, 0.2);
+        border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+        animation: rippleEffect 0.6s linear; z-index: 9999;
     }
-
-    @keyframes rippleEffect {
-        from { width: 0; height: 0; opacity: 0.5; }
-        to { width: 200px; height: 200px; opacity: 0; }
-    }
-
+    @keyframes rippleEffect { from { width: 0; height: 0; opacity: 0.5; } to { width: 200px; height: 200px; opacity: 0; } }
+    
     nav {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        padding: 1.2rem 10%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: rgba(255, 255, 255, 0.5); 
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        z-index: 1000;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        position: fixed; top: 0; width: 100%; padding: 1.2rem 10%; display: flex; justify-content: space-between;
+        align-items: center; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); z-index: 1000;
         transition: all 0.4s ease;
     }
 
+    /* UPDATED LOGO WITH ANIMATION FIX */
     .logo {
-        font-size: 1.5rem;
-        font-weight: 800;
-        background: linear-gradient(to right, #60a5fa, #ddd6fe, #0ea5e9);
-        -webkit-background-clip: text;
+        font-size: 1.5rem; 
+        font-weight: 800; 
+        text-decoration: none;
+        background: linear-gradient(
+            to right, 
+            #b8b8f3, #60a5fa, #ddd6fe, #bae6fd, #b8b8f3
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text; 
         -webkit-text-fill-color: transparent;
-        text-decoration: none;
+        background-clip: text;
+        color: transparent;
+        animation: textFlow 6s linear infinite;
+        transition: all 0.4s ease;
     }
 
-    .nav-links {
-        display: flex;
-        gap: 2rem;
-    }
-
+    .nav-links { display: flex; gap: 2rem; }
     .nav-links a {
-        color: #7c3aed; 
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        transition: 0.3s;
-        position: relative;
+        color: #7c3aed; text-decoration: none; font-weight: 600; font-size: 0.85rem;
+        text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; position: relative;
     }
-
-    .nav-links a:hover, .nav-links a.active {
-        color: #2563eb; 
+    .nav-links a:hover, .nav-links a.active { color: #2563eb; }
+    
+    .hero-p {
+        font-size: 1.2rem; color: #64748b; max-width: 700px;
+        margin-top: clamp(2rem, 5vh, 3.5rem); margin-bottom: clamp(2rem, 5vh, 3.5rem); line-height: 1.8;
     }
+    .btn-group { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+        padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 600;
+        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .btn-primary { background: linear-gradient(135deg, #a78bfa, #60a5fa); color: white; box-shadow: 0 8px 15px rgba(167, 139, 250, 0.3); }
+    .btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 25px rgba(167, 139, 250, 0.4); background: #3b82f6; }
+    .btn-outline { border: 2px solid rgba(167, 139, 250, 0.4); color: #7c3aed; }
+    .btn-outline:hover { background: rgba(167, 139, 250, 0.05); border-color: var(--primary-blue); transform: translateY(-5px); }
+    
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 4rem; width: 100%; }
+    .card {
+        background: rgba(255, 255, 255, 0.5); padding: 2.5rem; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.8);
+        transition: all 0.4s ease; backdrop-filter: blur(5px);
+    }
+    .card:hover { transform: translateY(-12px) scale(1.02); background: rgba(255, 255, 255, 0.8); border-color: var(--accent-violet); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05); }
+    .card h3 { color: #7c3aed; margin-bottom: 1rem; font-size: 1.5rem; }
+    .card p { color: #64748b; }
+    @media (max-width: 768px) { nav { padding: 1rem 5%; } .nav-links { display: none; } }
+    .logo:active { transform: scale(0.95); }
 
     section {
         min-height: 100vh;
@@ -206,106 +173,39 @@
         transform: translateY(0);
     }
 
-    h1 {
+    /* SHARED ANIMATED GRADIENT HEADERS */
+    .join-header, .about-header {
         font-size: clamp(2.5rem, 8vw, 4rem);
         line-height: 1.1;
-        margin-bottom: 0.5rem;
-        background: linear-gradient(to right, #3b82f6, #c4b5fd, #ddd6fe, #e0f2fe, #fefce8);
+        margin-bottom: 1rem;
+        font-weight: 800;
+        background: linear-gradient(
+            to right, 
+            #b8b8f3, #60a5fa, #ddd6fe, #bae6fd, #b8b8f3
+        );
         background-size: 200% auto;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        animation: shine 4s linear infinite;
+        background-clip: text; 
+        color: transparent;
+        animation: textFlow 6s linear infinite;
+        filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.15));
     }
 
-    @keyframes shine {
+    @keyframes textFlow {
+        from { background-position: 0% center; }
         to { background-position: 200% center; }
     }
 
-    .hero-p {
-        font-size: 1.2rem;
-        color: #64748b; 
-        max-width: 700px;
-        margin-top: clamp(2rem, 5vh, 3.5rem);
-        margin-bottom: clamp(2rem, 5vh, 3.5rem);
-        line-height: 1.8;
-    }
-
-    .btn-group {
-        display: flex;
-        gap: 1.5rem;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    .btn {
-        padding: 1rem 2.5rem;
-        border-radius: 50px;
-        text-decoration: none;
+    .about-p {
+        color: #1e293b !important; 
+        max-width: 650px; 
+        margin-top: 1.5rem; 
+        font-size: 1.2rem; 
         font-weight: 600;
-        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        text-shadow: none !important;
     }
 
-    .btn-primary {
-        background: linear-gradient(135deg, #a78bfa, #60a5fa);
-        color: white;
-        box-shadow: 0 8px 15px rgba(167, 139, 250, 0.3);
-    }
-
-    .btn-primary:hover {
-        transform: translateY(-5px) scale(1.05);
-        box-shadow: 0 15px 25px rgba(167, 139, 250, 0.4);
-        background: #3b82f6;
-    }
-
-    .btn-outline {
-        border: 2px solid rgba(167, 139, 250, 0.4);
-        color: #7c3aed; 
-    }
-
-    .btn-outline:hover {
-        background: rgba(167, 139, 250, 0.05);
-        border-color: var(--primary-blue);
-        transform: translateY(-5px);
-    }
-
-    .about-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 2rem;
-        margin-top: 4rem;
-        width: 100%;
-    }
-
-    .card {
-        background: rgba(255, 255, 255, 0.5);
-        padding: 2.5rem;
-        border-radius: 24px;
-        border: 1px solid rgba(255, 255, 255, 0.8);
-        transition: all 0.4s ease;
-        backdrop-filter: blur(5px);
-    }
-
-    .card:hover {
-        transform: translateY(-12px) scale(1.02);
-        background: rgba(255, 255, 255, 0.8);
-        border-color: var(--accent-violet); 
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
-    }
-
-    .card h3 {
-        color: #7c3aed; 
-        margin-bottom: 1rem;
-        font-size: 1.5rem;
-    }
-
-    .card p {
-        color: #64748b;
-    }
-
-    @media (max-width: 768px) {
-        nav { padding: 1rem 5%; }
-        .nav-links { display: none; }
-    }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
@@ -327,7 +227,7 @@
 
     <section id="home">
         <div class="hero-content">
-            <h1>Join the Lousteinfelt today!</h1>
+            <h1 class="join-header">Join the Lousteinfelt today!</h1>
             <p class="hero-p">
                 This server is all about friendship, gaming, creativity, and making 
                 memories together—like one big virtual family.
@@ -340,9 +240,9 @@
     </section>
 
     <section id="about">
-        <h2 style="color: #ffffff; font-size: 3rem; text-shadow: 0px 0px 15px rgba(0, 0, 0, 0.8), 0px 2px 4px rgba(0, 0, 0, 1);">What is Lousteinfelt?</h2>
+        <h2 class="about-header">What is Lousteinfelt?</h2>
         
-        <p style="color: #ffffff; max-width: 650px; margin-top: 1.5rem; font-size: 1.2rem; font-weight: 600; text-shadow: 0px 0px 15px rgba(0, 0, 0, 0.8), 0px 2px 4px rgba(0, 0, 0, 1);">
+        <p class="about-p">
             A server built for communication and chill gaming for everyone.
         </p>
         
@@ -375,7 +275,6 @@
             document.body.appendChild(ripple);
             setTimeout(() => { ripple.remove(); }, 600);
         });
-
         const observerOptions = { threshold: 0.15 };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -388,9 +287,7 @@
                 }
             });
         }, observerOptions);
-
         document.querySelectorAll('section').forEach(section => observer.observe(section));
-
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 50) {
@@ -403,29 +300,22 @@
                 nav.style.boxShadow = 'none';
             }
         });
-
         const avatar = document.getElementById('peekAvatar');
         const bubble = document.getElementById('chatBubble');
-
         const messages = [
             "Hi! 👋",
             "Welcome to Lousteinfelt!",
             "My name is Bluebelltress, feel free to explore my simple website",
             "Dont forget to check and join our discord server!",
         ];
-
         let messageIndex = 0;
         let isAnimating = false;
-
         avatar.addEventListener('click', () => {
             if (isAnimating) return;
-
             bubble.innerText = messages[messageIndex];
             bubble.classList.add('show');
             isAnimating = true;
-
             messageIndex = (messageIndex + 1) % messages.length;
-            
             setTimeout(() => {
                 bubble.classList.remove('show');
                 setTimeout(() => { isAnimating = false; }, 300);
