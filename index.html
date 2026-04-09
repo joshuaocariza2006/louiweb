@@ -5,36 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lousteinfelt | Home</title>
     <style>
-      
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
-           
             scroll-behavior: smooth;
         }
 
         :root {
-          
             scroll-padding-top: 80px;
         }
 
         body {
-            background: #0f172a;
+            background: #020617;
             color: white;
             overflow-x: hidden;
             line-height: 1.6;
         }
 
-    
+        
         .bg-gradient {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(-45deg, #1e1b4b, #4c1d95, #1e1b4b, #020617);
+           
+            background: linear-gradient(-45deg, #0f172a, #1e3a8a, #1e40af, #020617);
             background-size: 400% 400%;
             animation: gradientMove 15s ease infinite;
             z-index: -2;
@@ -55,7 +54,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(2, 6, 23, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             z-index: 1000;
@@ -66,7 +65,8 @@
         .logo {
             font-size: 1.5rem;
             font-weight: 800;
-            background: linear-gradient(to right, #a78bfa, #f472b6);
+           
+            background: linear-gradient(to right, #60a5fa, #38bdf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-decoration: none;
@@ -89,7 +89,6 @@
             padding: 5px 0;
         }
 
-        
         .nav-links a::after {
             content: '';
             position: absolute;
@@ -97,7 +96,7 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: #a78bfa;
+            background: #3b82f6; 
             transition: width 0.3s ease;
         }
 
@@ -109,7 +108,7 @@
             width: 100%;
         }
 
-        
+       
         section {
             min-height: 100vh;
             display: flex;
@@ -123,21 +122,20 @@
             transition: all 0.8s ease-out;
         }
 
-        
         section.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        
         h1 {
             font-size: clamp(2.5rem, 8vw, 4rem);
             margin-bottom: 1.5rem;
             line-height: 1.1;
         }
 
+        
         .gradient-text {
-            background: linear-gradient(to right, #c084fc, #6366f1);
+            background: linear-gradient(to right, #3b82f6, #0ea5e9);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -149,7 +147,7 @@
             max-width: 700px;
         }
 
-        
+       
         .btn-group {
             display: flex;
             gap: 1.5rem;
@@ -166,28 +164,28 @@
         }
 
         .btn-primary {
-            background: #5865F2;
+            background: #2563eb;
             color: white;
-            box-shadow: 0 10px 20px rgba(88, 101, 242, 0.3);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
         }
 
         .btn-primary:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(88, 101, 242, 0.5);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.5);
         }
 
         .btn-outline {
-            border: 2px solid rgba(167, 139, 250, 0.5);
+            border: 2px solid rgba(59, 130, 246, 0.5);
             color: white;
         }
 
         .btn-outline:hover {
-            background: rgba(167, 139, 250, 0.1);
-            border-color: #a78bfa;
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
             transform: translateY(-5px);
         }
 
-       
+        
         .about-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -197,7 +195,7 @@
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.02);
             padding: 2.5rem;
             border-radius: 24px;
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -205,13 +203,13 @@
         }
 
         .card:hover {
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.05);
             transform: translateY(-10px);
-            border-color: rgba(167, 139, 250, 0.4);
+            border-color: rgba(59, 130, 246, 0.4);
         }
 
         .card h3 {
-            color: #a78bfa;
+            color: #60a5fa;
             margin-bottom: 1rem;
             font-size: 1.5rem;
         }
@@ -240,8 +238,8 @@
         <div class="hero-content">
             <h1>Join the <span class="gradient-text">Lousteinfelt today!</span></h1>
             <p class="hero-p">
-                   This server is all about friendship, gaming, creativity, and making 
-                   memories together—like one big virtual family.
+                This server is all about friendship, gaming, creativity, and making 
+                memories together—like one big virtual family.
             </p>
             <div class="btn-group">
                 <a href="https://discord.gg/TfxbFtPFF6" class="btn btn-primary">Join Discord</a>
@@ -263,30 +261,26 @@
             </div>
             <div class="card">
                 <h3>🎨 Creative</h3>
-                <p>A server to showcase your hidden talents and creativity .</p>
+                <p>A server to showcase your hidden talents and creativity.</p>
             </div>
             <div class="card">
-                <h3>💜 Community</h3>
-                <p>Zero-tolerance for toxicity. We focus on building genuine and safe haven for all memebers and having fun </p>
+                <h3>💙 Community</h3>
+                <p>Zero-tolerance for toxicity. We focus on building a genuine and safe haven for all members.</p>
             </div>
         </div>
     </section>
 
     <footer style="padding: 4rem 2rem 2rem; text-align: center; color: #475569; font-size: 0.9rem;">
-        <p>&copy; 2026 Lousteinfelt.</p>
+        <p>&copy; 2026 Lousteinfelt. Built for the community.</p>
     </footer>
 
     <script>
-        
-        const observerOptions = {
-            threshold: 0.2
-        };
+        const observerOptions = { threshold: 0.2 };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    
                     
                     const id = entry.target.getAttribute('id');
                     document.querySelectorAll('.nav-item').forEach(link => {
@@ -303,15 +297,14 @@
             observer.observe(section);
         });
 
-      
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 50) {
                 nav.style.padding = '0.8rem 10%';
-                nav.style.background = 'rgba(15, 23, 42, 0.95)';
+                nav.style.background = 'rgba(2, 6, 23, 0.95)';
             } else {
                 nav.style.padding = '1.2rem 10%';
-                nav.style.background = 'rgba(15, 23, 42, 0.85)';
+                nav.style.background = 'rgba(2, 6, 23, 0.85)';
             }
         });
     </script>
